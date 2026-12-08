@@ -1,0 +1,32 @@
+version: '1.0'
+governance:
+  delivery:
+    require_goal_a: true
+    default_mode: pull-request
+    allowed_modes:
+    - publish-only
+    - pull-request
+    remote: origin
+    base_branch: main
+    require_clean_governance: true
+project:
+  name: nlpbridge
+  type:
+  - python
+  description: 'Multilingual NL to validated operation plans: Python orchestration, Rust native kernels'
+versioning:
+  strategy: semver
+  files:
+  - VERSION
+  - pyproject.toml:version
+publishing:
+  enabled: true
+  registries:
+  - pypi
+  dry_run: false
+strategies:
+  python:
+    test: pytest tests/ -v
+    build: python -m build
+    publish: twine upload --skip-existing dist/nlpbridge-{version}*
+    publish_enabled: true
