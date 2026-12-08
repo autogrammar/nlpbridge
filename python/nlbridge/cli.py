@@ -2,6 +2,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from . import __version__
 from .common import BridgeError, strict_json
 from .config import open_runtime
 from .contracts import validate_plan
@@ -11,7 +12,14 @@ from .server import make_server
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="NL → validated plan → DSL; Python + Rust"
+        prog="nlbridge",
+        description="NL → validated plan → DSL; Python + Rust",
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     parser.add_argument("--config", default="examples/offline.toml")
     commands = parser.add_subparsers(dest="command", required=True)
