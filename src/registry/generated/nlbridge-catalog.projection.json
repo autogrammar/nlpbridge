@@ -1,0 +1,64 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:94c18e423809c4ddcdd89612af1ec4ab67c8e5f744f81aa37a37428ba883e836",
+      "desc": "Convert the supplied text to uppercase, preserving its characters and whitespace except for case.",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://demo/text/uppercase/v1",
+      "source_id": "PROC_ENTRIES",
+      "source_kind": "uri-function",
+      "source_path": "examples/catalog.json",
+      "uri": "proc://demo/text/uppercase/v1"
+    },
+    {
+      "content_sha256": "sha256:94c18e423809c4ddcdd89612af1ec4ab67c8e5f744f81aa37a37428ba883e836",
+      "desc": "Count whitespace-separated tokens in supplied text. This is a mechanical whitespace count, not linguistic word segmentation.",
+      "effects": [
+        "read"
+      ],
+      "id": "proc://demo/text/word-count/v1",
+      "source_id": "PROC_ENTRIES",
+      "source_kind": "uri-function",
+      "source_path": "examples/catalog.json",
+      "uri": "proc://demo/text/word-count/v1"
+    },
+    {
+      "content_sha256": "sha256:94c18e423809c4ddcdd89612af1ec4ab67c8e5f744f81aa37a37428ba883e836",
+      "desc": "Vectorize a PNG source into an SVG target file. Requires explicit source and target paths and whether to preserve the source. This can approximate the raster image.",
+      "effects": [
+        "read",
+        "write"
+      ],
+      "id": "proc://media/images/png-to-svg/v1",
+      "source_id": "PROC_ENTRIES",
+      "source_kind": "uri-function",
+      "source_path": "examples/catalog.json",
+      "uri": "proc://media/images/png-to-svg/v1"
+    },
+    {
+      "content_sha256": "sha256:94c18e423809c4ddcdd89612af1ec4ab67c8e5f744f81aa37a37428ba883e836",
+      "desc": "Rasterize an SVG source into a PNG target file. Requires explicit source and target paths and whether to preserve the source. No vectorization.",
+      "effects": [
+        "read",
+        "write"
+      ],
+      "id": "proc://media/images/svg-to-png/v1",
+      "source_id": "PROC_ENTRIES",
+      "source_kind": "uri-function",
+      "source_path": "examples/catalog.json",
+      "uri": "proc://media/images/svg-to-png/v1"
+    }
+  ],
+  "entry_count": 4,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "NLBRIDGE_CATALOG_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "src/registry/catalog.registry.policy",
+  "spec_sha256": "sha256:d1e69bd3d71ad72802cf47b9bad2f3b7b7441caadaa2285581d04a04dcf5067a",
+  "target_schema": "wellmanifest.mcp/registry/v1",
+  "ttl": null
+}
