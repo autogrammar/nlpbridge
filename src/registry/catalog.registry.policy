@@ -1,0 +1,30 @@
+DOCUMENT NLBRIDGE_PROC_CATALOG
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Declarative Policy DSL v1.1 registry rules for autogrammar/nlbridge examples catalog"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE PROC_ENTRIES
+  KIND = "uri-function"
+  ADAPTER = "json-entries@v1"
+  ROOTS = ["examples/catalog.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION NLBRIDGE_CATALOG_V1
+  SCHEMA = "wellmanifest.mcp/registry/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "src/registry/generated/nlbridge-catalog.projection.json"
+  ALSO_EMIT = ["toon@1"]
+  SORT_BY = ["uri"]
+END
+
+RULE REG-SEC-001 TYPE FORBIDDEN
+WHEN ENTRY.HAS_SECRET_LITERAL = TRUE OR ENTRY.IS_SYMLINK = TRUE
+FORBID INCLUDE
+
+RULE REG-PROC-001 TYPE REQUIRED
+WHEN ENTRY.URI STARTS_WITH "proc://"
+DO INCLUDE TARGET = NLBRIDGE_CATALOG_V1

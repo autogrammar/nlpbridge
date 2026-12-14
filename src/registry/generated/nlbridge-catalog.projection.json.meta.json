@@ -1,0 +1,23 @@
+{
+  "artifactSha256": "sha256:0b4457877fddf4e92e5187e8fc0d5e0793e50914e9aac4eb3885f032f911eb5d",
+  "entryCount": 4,
+  "extraArtifacts": [
+    {
+      "artifactSha256": "sha256:509ff078ef432d18eed7598551bacd3f37164fb2fc0d8c9520013b66418e9992",
+      "format": "toon@1",
+      "path": "src/registry/generated/nlbridge-catalog.toon"
+    }
+  ],
+  "generator": {
+    "name": "wellmanifest-registry",
+    "version": "0.1.0"
+  },
+  "projectionId": "NLBRIDGE_CATALOG_V1",
+  "schema": "wellmanifest.registry/sidecar/v1",
+  "semanticSha256": "sha256:2f99701f317dc04d52207698c6588d7a716c699626742d8a3a4dc8e59b9ccaee",
+  "source": "src/registry/catalog.registry.policy",
+  "specSha256": "sha256:d1e69bd3d71ad72802cf47b9bad2f3b7b7441caadaa2285581d04a04dcf5067a",
+  "target": "src/registry/generated/nlbridge-catalog.projection.json",
+  "targetFormat": "repo-json@1",
+  "targetSchema": "wellmanifest.mcp/registry/v1"
+}

@@ -1,0 +1,6 @@
+# wellmanifest.registry/toon@1 projection=NLBRIDGE_CATALOG_V1 schema=wellmanifest.mcp/registry/v1
+entries[4]{id,uri,source_kind,effects}:
+  proc://demo/text/uppercase/v1,proc://demo/text/uppercase/v1,uri-function,read
+  proc://demo/text/word-count/v1,proc://demo/text/word-count/v1,uri-function,read
+  proc://media/images/png-to-svg/v1,proc://media/images/png-to-svg/v1,uri-function,read|write
+  proc://media/images/svg-to-png/v1,proc://media/images/svg-to-png/v1,uri-function,read|write
